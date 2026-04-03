@@ -239,6 +239,10 @@ NSString *const iTermDrawInCellIndexAttribute = @"iTermDrawInCellIndexAttribute"
 - (void)appendCharacter:(unichar)code rtl:(BOOL)rtl sourceCell:(int)sourceCell drawInCell:(int)drawInCell {
     if (!_zippy) {
         _canUseFastPath &= iTermCharacterSupportsFastPath(code, _asciiLigaturesAvailable);
+    } else if (iTermCharacterRequiresContextualShaping(code)) {
+        // Even in zippy mode, characters requiring contextual shaping (e.g., Arabic)
+        // must go through CoreText to get correct glyph forms.
+        _canUseFastPath = NO;
     }
     if (code >= 0xe000 && code <= 0xf8ff) {
         _canUseFastPath = NO;

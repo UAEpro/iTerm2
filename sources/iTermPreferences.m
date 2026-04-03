@@ -522,7 +522,7 @@ static NSString *sPreviousVersion;
                   kPreferenceKeyEnableAPIServer: @NO,
                   kPreferenceKeyAPIAuthentication: @0,  // ignored — synthetic value
                   kPreferenceKeyEnableAI: @NO,  // ignored - synthetic value
-                  kPreferenceKeyBidi: @NO,
+                  kPreferenceKeyBidi: @YES,
                   kPreferenceKeySshIntegrationForURLs: @NO,
                   kPreferenceKeyOpenAIAPIKey: @"",
                   kPreferenceKeyAIAPIKey: @"",

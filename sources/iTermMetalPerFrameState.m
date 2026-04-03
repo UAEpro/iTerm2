@@ -976,6 +976,17 @@ NS_INLINE int iTermGlyphKeyEmitDecomposedFromCheap(iTermCachedGlyphKeysBuffer *b
                                                    BOOL thinStrokes,
                                                    const int *bidiLUT,
                                                    int bidiLUTLength) {
+    // Check if the string contains characters requiring contextual shaping (e.g., Arabic).
+    // CTFontGetGlyphsForCharacters does a simple cmap lookup without contextual shaping,
+    // so Arabic letters would appear in isolated form instead of connected.
+    // Fall through to the full CoreText CTLine path for proper shaping.
+    const unichar *chars = cheapString.characters;
+    for (NSUInteger i = 0; i < cheapString.length; i++) {
+        if (iTermCharacterRequiresContextualShaping(chars[i])) {
+            return -1;
+        }
+    }
+
     CGGlyph glyphs[cheapString.length];
     NSFont *font = cheapString.attributes[NSFontAttributeName];
     BOOL ok = CTFontGetGlyphsForCharacters((CTFontRef)font,
